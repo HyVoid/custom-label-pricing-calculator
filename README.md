@@ -32,6 +32,14 @@ Instead of managing scattered spreadsheets, this parametric pricing engine struc
 | **Disconnected Cost vs. Selling Price Logic** | Links raw manufacturing cost assumptions (MSI, machine run rate per 1k impressions) directly to commercial markup and target positioning. | Production cost per 1,000 impressions, gross margin buffer, commercial floor price |
 | **Total-Price Reversals at Tier Boundaries** | Audits boundary transitions (e.g., 100 vs. 101 labels) to prevent aggressive volume discounts from generating lower total revenue on larger orders. | Tier-boundary price continuity flag, marginal revenue delta at break points |
 
+## Spreadsheet Preview
+
+Want to take a closer look before downloading? You can preview the spreadsheet in Google Sheets to explore its layout, structure, and calculation logic.
+
+**[View Spreadsheet Preview on Google Sheets](https://docs.google.com/spreadsheets/d/1Iliw280Dd6IU27pYDzR1uck-cjI4wXzy/edit?usp=sharing&ouid=108770714531989318327&rtpof=true&sd=true)**
+
+> **Note on Compatibility:** The Google Sheets preview may display occasional `#NAME?` errors or formula warnings due to differences between Google Sheets and Microsoft Excel formula compatibility. These are preview-only compatibility issues and do not affect the functionality of the original Excel workbook. For the intended formula behavior and full functionality, please download and open the `.xlsx` file in Microsoft Excel.
+
 ---
 
 ## Step-by-Step Tutorial: How to Generate Custom Label Quotes & Calibrate Pricing
