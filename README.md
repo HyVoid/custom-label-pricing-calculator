@@ -1,169 +1,188 @@
 # Custom Printed Label Pricing Calculator & Parametric Estimating Excel Template
-<img width="1920" height="790" alt="image" src="https://github.com/user-attachments/assets/328f1d5d-4596-4724-a13a-7e4818e30d4f" />
 
+<img width="1920" height="790" alt="Custom Printed Label Pricing Calculator & Parametric Estimating Excel Template overview" src="https://github.com/user-attachments/assets/328f1d5d-4596-4724-a13a-7e4818e30d4f" />
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
-![Platform](https://img.shields.io/badge/Platform-Browser%20%7C%20Excel-217346)
-![Category](https://img.shields.io/badge/Tool-Print%20Estimating%20%26%20CPQ-2251FF)
+![Excel: Microsoft 365 | Excel 2024](https://img.shields.io/badge/Excel-Microsoft%20365%20%7C%202024-217346)
+![Architecture: Formula-Driven No-VBA](https://img.shields.io/badge/VBA-None-2251FF)
+![Category: Print Estimating & CPQ](https://img.shields.io/badge/Tool-Print%20Estimating%20%26%20CPQ-0F766E)
 
-**An interactive custom printed label pricing calculator and parametric cost estimating Excel template. Designed for label converters, commercial print estimators, and packaging buyers to automate B2B quote generation, model quantity-tier discount breaks, calculate square-inch substrate costs, and benchmark prices against competing print suppliers—available as a free browser-based web calculator (no signup required) and a downloadable Microsoft Excel workbook.**
+A **Parametric Custom Printed Label Pricing Calculator and Cost-Estimating Excel Workbook (`.xlsx`)** built for label converters, commercial print estimators, inside sales teams, packaging buyers, and Web-to-Print CPQ analysts. It connects custom label dimensions (`0.5` to `24.0` inches wide by `0.5` to `12.0` inches high), fixed prepress/setup fees, area-elastic substrate costing, production run rates, six configurable quantity-discount tiers, competitor price benchmarks, and automated tier-boundary stress tests inside one structured, macro-free spreadsheet.
 
-> **Access the Custom Label Pricing & Quoting Tools**
->
-> - 🌐 **[Launch the Free Web-Based Custom Label Price Calculator](https://hyvoid.github.io/custom-label-pricing-calculator/)** — Run instant label quote simulations, test dimensional cost sensitivity, and preview quantity break unit prices directly in your browser without installing software or creating an account.
-> - 📥 **[Download the Parametric Label Estimating Excel Workbook (.xlsx)](https://theseusworkshop.com/l/whpeug?utm_source=github&utm_medium=GitHub%20README)** — Get the full spreadsheet template for offline print cost estimation, centralized CPQ parameter management, competitor price calibration, and repeatable commercial margin analysis.
->
+**Try the workflow:** [Open the Interactive Browser Trial Experience](https://hyvoid.github.io/custom-label-pricing-calculator/) — Explore a representative custom label quote simulation in your browser to see how label area, quantity tiers, and unit-price decay behave. This browser trial demonstrates the problem-solving process; it does not include the full five-worksheet Excel architecture, centralized parameter governance, editable competitor benchmark library, or 36-case model stress-testing suite.
 
+**Use the Excel workbench:** [Get the Parametric Custom Label Pricing Excel Workbook (`.xlsx`)](https://theseusworkshop.com/l/whpeug?utm_source=github&utm_medium=GitHub%20README) — Calibrate your own press run rates, substrate costs, setup fees, discount schedules, and competitor benchmark observations offline inside a reusable Configure-Price-Quote (CPQ) file.
 
 ---
 
-## Core Label Quoting Metrics & Print Estimating Challenges Solved
+## Browser Demo vs. Excel Workbook at a Glance
 
-Instead of managing scattered spreadsheets, this parametric pricing engine structures your cost-to-quote workflow into auditable variables. Here is how the model maps common **custom label pricing pain points** to automated **print estimating metrics**:
+The **Browser Demo** (hosted via GitHub Pages) is a lightweight trial experience that lets you preview how label dimensions and order quantities flow through a parametric quoting curve before adopting the spreadsheet. The **Excel Workbook (`.xlsx`)** is the complete offline estimating tool structured across five coordinated worksheets—separating front-end quoting, centralized parameters, calculation logic, competitor benchmark records, and boundary stress testing.
 
-| Commercial Quoting Pain Point | Parametric Solution & Pricing Mechanism | Key Cost & Margin Metrics Tracked |
+| Capability / Component | Browser Demo (Trial Experience) | Excel Workbook (`.xlsx`) |
+| :--- | :---: | :---: |
+| **Best For** | Exploring parametric label quoting and quantity-break unit-price mechanics online | Running recurring offline B2B label estimating, cost calibration, and CPQ governance |
+| **Access & Format** | Free browser walkthrough (no installation or signup required) | Local Microsoft Excel `.xlsx` workbook (available via [Theseus Workshop](https://theseusworkshop.com/l/whpeug?utm_source=github&utm_medium=GitHub%20README)) |
+| **Privacy & Offline Use** | Runs in a web browser; use fictional rates and specs only | Runs offline on your local computer; proprietary press rates, MSI costs, and vendor quotes stay in your own files |
+| **Save & Reuse Custom Press Profiles** | Session-based trial only | Save unlimited local copies for different presses (e.g., digital vs. flexo), substrates, or pricing revisions |
+| **Centralized Cost & Tier Configuration** | Representative preset parameters | Dedicated Parameter Configuration sheet controlling setup fees, minimum order charge, area elasticity, run rates, 6 tiers, and positioning factor |
+| **Dimensional Area & Elasticity Engine** | Representative calculation preview | Full Pricing Engine separating fixed setup, power-law area-elastic substrate cost, and variable run cost |
+| **6-Tier Volume Discount & Boundary Protection** | Simplified tier display | Configurable 6-tier schedule with tier-boundary continuity checks to prevent total-price reversals |
+| **Editable Competitor Benchmark Library** | Limited reference display | Dedicated Competitor Benchmark sheet for logging comparable market quotes (e.g., Wizard Labels, Consolidated Label) |
+| **Automated Model Stress Testing** | — | Dedicated Model Validation sheet structured around 36 test cases auditing monotonicity, unit-price decay, and benchmark fit |
+| **Formula Transparency & Macro-Free Design** | Fixed web interface | Inspectable native modern Excel formulas (`LET`, `LAMBDA`, `MAP`, `XLOOKUP`, `FILTER`, `VSTACK`, `TAKE`, `DROP`); zero VBA macros |
+
+*Note: Current pricing, licensing, and delivery details for the Excel workbook are listed on the [official product page](https://theseusworkshop.com/l/whpeug?utm_source=github&utm_medium=GitHub%20README).*
+
+---
+
+## What It Helps You Track
+
+In commercial label converting, multiplying width by height by quantity misses setup amortization, non-linear area economics, and tier-boundary anomalies. This workbook structures six recurring **print estimating and B2B label quoting** challenges into one traceable model:
+
+| User Question / Print Quoting Pain Point | What the Workbook Handles | Result or Decision Supported |
 | :--- | :--- | :--- |
-| **Dimensional Price Sensitivity & Substrate Waste** | Calculates exact square-inch label area from custom width and height inputs using a configurable area elasticity coefficient. | Label area ($\text{in}^2$), substrate cost per sq. in., dimensional price scaling factor |
-| **Unprofitable Short-Run & Minimum Order Quotes** | Separates fixed prepress/plate setup fees and minimum order charges from variable impression and material run costs. | Base setup fee, minimum order charge (MOC), setup-to-run cost ratio |
-| **Erratic Quantity Tier & Volume Discount Breaks** | Models unit-price decay across 6 customizable volume tiers (from short runs to 10,000+ labels) with automated monotonicity checks. | Total order quote, unit price per label ($/unit), tier discount percentage (%) |
-| **Blind Competitor Price Matching** | Benchmarks internal calculated quotes against observed market rates (e.g., Wizard Labels, Consolidated Label) using weighted variance rules. | Competitor price gap ($ / %), target positioning factor, benchmark variance tolerance |
-| **Disconnected Cost vs. Selling Price Logic** | Links raw manufacturing cost assumptions (MSI, machine run rate per 1k impressions) directly to commercial markup and target positioning. | Production cost per 1,000 impressions, gross margin buffer, commercial floor price |
-| **Total-Price Reversals at Tier Boundaries** | Audits boundary transitions (e.g., 100 vs. 101 labels) to prevent aggressive volume discounts from generating lower total revenue on larger orders. | Tier-boundary price continuity flag, marginal revenue delta at break points |
+| **How do custom label dimensions affect true substrate and die-cut pricing?** | Computes label area ($A = W \times H$ in $\text{in}^2$) and applies a configurable area elasticity coefficient ($\alpha$) in the Pricing Engine. | Models non-linear dimensional cost scaling across micro-labels (`0.5" x 0.5"`) through large drum labels (`24" x 12"`). |
+| **How do we keep short-run and minimum orders profitable?** | Separates fixed prepress/plate setup fees and minimum order charges (MOC) from variable material and per-1,000 impression run rates. | Establishes an explicit commercial floor price and highlights setup-to-run cost absorption on small orders. |
+| **How do we structure 6 volume discount tiers without total-price reversals?** | Evaluates order quantities (`1` to `1,000,000`) across six configurable quantity tiers paired with boundary-protection and monotonicity checks. | Prevents cliff-edge anomalies where crossing a tier threshold (e.g., `100` vs. `101` labels) lowers the total invoice value. |
+| **How do our calculated quotes compare against online label competitors?** | Stores comparable market quotes by width, height, and quantity in the Competitor Benchmark sheet and applies a configurable positioning factor ($k_c$). | Benchmarks calculated quotes against observed market rates while respecting internal cost baselines and variance tolerance rules. |
+| **How can inside sales show buyers the savings of ordering larger quantities?** | Generates side-by-side total order price, unit price per label, active discount tier, and multi-quantity break comparisons in the Quotation Calculator. | Supports structured upselling to the next volume tier without offering arbitrary ad-hoc discounts. |
+| **How do we verify pricing integrity after changing material costs or discounts?** | Routes parameter updates through the dedicated Model Validation sheet to audit boundary continuity, unit-price behavior, and benchmark fit. | Catches unintended pricing regressions before new rate cards reach sales reps or live customer RFQs. |
 
 ---
 
-## Step-by-Step Tutorial: How to Generate Custom Label Quotes & Calibrate Pricing
+## Quick Start Workflow
 
-The estimation workflow follows a streamlined Configure-Price-Quote (CPQ) logic: **calibrate your manufacturing cost parameters once, input the customer's label specifications, and generate an instant, validated commercial quote.**
+The workbook follows a one-directional Configure-Price-Quote (CPQ) workflow—**Parameter Configuration -> Quotation Calculator & Pricing Engine -> Competitor Calibration -> Model Validation**—so estimators can calibrate and quote cleanly in four steps:
 
-### Step 1: Configure Production Cost Parameters & Discount Tiers
-Open the dedicated `Parameter Configuration` tab to establish your baseline print shop economics and commercial rules:
+### Step 1: Calibrate Production Cost Parameters & Volume Tiers (`Parameter Configuration`)
+Open the centralized Parameter Configuration worksheet and replace the illustrative defaults with your shop's verified economics:
+- **Fixed Floor & Setup:** Minimum order charge (MOC) and base prepress/plate setup fee.
+- **Variable Cost Drivers:** Area-based substrate cost coefficient, area elasticity parameter ($\alpha$), and production run-rate cost assumption.
+- **Volume & Market Positioning:** Six ordered quantity-tier boundaries and discount rates, target competitive positioning factor ($k_c$), benchmark weights, variance tolerance, and currency symbol.
 
-- **Fixed Order Floor:** Minimum order charge (MOC) and base prepress/setup fee.
-- **Variable Material & Run Rates:** Substrate material cost per square inch and production run cost per 1,000 impressions.
-- **Scaling & Volume Logic:** Area elasticity coefficient and six customizable quantity-tier discount rates.
-- **Market Positioning:** Target competitive positioning factor, competitor benchmark weights, variance tolerance, and currency symbol.
+### Step 2: Enter Customer RFQ Dimensions & Quantity (`Quotation Calculator`)
+Navigate to the front-end Quotation Calculator and enter the customer's specifications within the supported input ranges:
+- **Label Width:** `0.5` to `24.0` inches
+- **Label Height:** `0.5` to `12.0` inches
+- **Order Quantity:** `1` to `1,000,000` labels
 
-*Note: Default values are illustrative placeholders. Replace them with your shop's verified press hourly rates, substrate MSI costs, and approved margin targets before quoting live orders.*
+### Step 3: Review Quote Economics, Quantity Breaks & Competitor Context (`Quotation Calculator` & `Competitor Benchmark`)
+Inspect the automatically calculated total order price, unit price per label, active discount tier, indicative pricing across adjacent quantity tiers, and side-by-side variance against comparable benchmark observations maintained in the Competitor Benchmark sheet.
 
-### Step 2: Input Custom Label Dimensions & Order Quantity
-Navigate to the `Quotation Calculator` view and enter the customer's RFQ (Request for Quotation) specifications:
+### Step 4: Audit Boundary Continuity Before Releasing New Rate Cards (`Model Validation`)
+Whenever substrate costs, press rates, or tier discounts change, inspect the Model Validation sheet to verify total-price monotonicity across tier boundaries, unit-price decay behavior, minimum-price constraints, and benchmark fit before quoting live orders.
 
-| Specification Input | Supported Parameter Range | Estimating Function |
-| :--- | ---: | :--- |
-| **Label Width** | `0.5 – 24.0 inches` | Drives web width utilization & square-inch area calculation |
-| **Label Height** | `0.5 – 12.0 inches` | Determines repeat length & total substrate consumption |
-| **Order Quantity** | `1 – 1,000,000 labels` | Triggers volume discount tier & amortizes base setup charge |
-
-The pricing engine automatically computes total label area, assigns the active volume tier, and calculates both the **total order quote** and **per-label unit price**.
-
-### Step 3: Analyze Unit Economics & Competitor Price Benchmarks
-Review the generated quotation dashboard to evaluate commercial viability before sending the proposal:
-
-- **Primary Quote Outputs:** Final order selling price, unit price per label, and active discount tier.
-- **Competitive Intelligence:** Side-by-side price variance against configured industry benchmarks (such as Wizard Labels and Consolidated Label).
-- **Multi-Quantity Price Matrix:** Instant comparison of indicative unit prices across standard volume breaks to help sales reps upsell customers to higher quantity tiers.
-
-### Step 4: Audit Pricing Rules & Export to the Reusable Excel Template
-When raw material costs fluctuate or market positioning shifts, update your central assumptions and inspect the `Model Validation Sheet` to verify:
-1. **Quantity-Price Monotonicity:** Confirm that increasing order quantity never results in a lower total order charge.
-2. **Dimensional Sensitivity:** Verify that square-inch price scaling aligns with die-cutting and material yield realities.
-3. **Competitor Variance Alerts:** Identify quotes that deviate beyond your acceptable tolerance band.
-
-> 🚀 **Ready to operationalize your label quoting workflow?** 
-> After testing quick scenarios in the **[Free Browser-Based Label Pricing Calculator](https://hyvoid.github.io/custom-label-pricing-calculator/)**, download the **[Full Parametric Excel Pricing Workbook](https://theseusworkshop.com/l/whpeug?utm_source=github&utm_medium=GitHub%20README)** to save your custom press rates, store proprietary competitor price tables, and run repeatable offline quotes for your estimating team.
+> **Browser Demo vs. Full Excel Scope:** You can test a simplified version of Steps 2–3 interactively in the [Interactive Browser Trial Experience](https://hyvoid.github.io/custom-label-pricing-calculator/). Editing shop cost parameters, maintaining your own competitor benchmark records, running the 36-case validation suite, and archiving reusable press profiles require the [Excel Workbook (`.xlsx`)](https://theseusworkshop.com/l/whpeug?utm_source=github&utm_medium=GitHub%20README).
 
 ---
 
-## Why I Built This Parametric Label Estimating Model
+## The Business Logic & Methodology
 
-In commercial printing and label converting, accurate quoting is far more complex than multiplying `width × height × quantity`.
+### The Industry Logic Behind Parametric Custom Label Pricing (and 4 Costly Blind Spots)
 
-A short-run digital or flexo label order carries prepress and setup charges that dominate the unit cost. A larger custom label consumes more pressure-sensitive substrate, yet its effective cost per square inch rarely scales linearly due to web layout, die-cut matrix waste, and press run efficiency. Furthermore, while volume discounts lower unit costs on long runs, uncalibrated tier schedules frequently trigger unintended pricing anomalies.
+> **Core Principle:** Commercial label pricing is a balancing act between **production cost mechanics**, **order-volume economics**, and **market positioning**. Separating engineering cost drivers, discrete discount tiers, competitive calibration, and boundary stress tests keeps every price change traceable and prevents silent margin erosion.
 
-### The "100 vs. 101 Labels" Tier-Boundary Trap
-Consider two nearly identical customer RFQs: **100 custom labels** versus **101 custom labels**.
+Print shops, converters, and packaging buyers routinely run into four structural blind spots when quoting custom labels from ad-hoc spreadsheets:
 
-In a rigid, unvalidated lookup spreadsheet, crossing the 100-unit threshold might trigger a steeper volume discount tier across the entire order. Without continuity safeguards, the 101-label order can end up with a **lower total invoice price** than the 100-label order. The spreadsheet formulas execute without syntax errors, yet the resulting commercial quote destroys margin and confuses buyers.
+#### 1. The "Linear Area-Times-Quantity" Blind Spot
+- **What happens in practice:** An estimator prices custom dimensions using a flat rate per square inch multiplied by quantity (`width * height * qty * rate`).
+- **Why the common approach fails:** Short-run orders are dominated by fixed prepress, makeready, and plate setup charges rather than material consumption, while larger or odd-shaped labels interact non-linearly with web width, repeat length, and matrix waste.
+- **The consequence:** Short runs lose money on unrecovered setup labor, while oversized labels are systematically mispriced relative to true press yield.
+- **How this workbook addresses it:** The Pricing Engine separates fixed setup cost ($C_{\text{setup}}$), area-elastic material cost ($C_{\text{area}} = r_A \times A^{\alpha}$), and variable run cost ($C_{\text{run}}$) before applying volume adjustments.
 
-The same fragility plagues **competitive price matching**. Attempting to price "10% below online label competitors" only protects profitability if the benchmark specs match your substrate assumptions, your minimum order charge remains intact, and your quantity economics hold up across tiers.
+#### 2. The "100 vs. 101 Labels" Tier-Boundary Reversal Blind Spot
+- **What happens in practice:** A buyer requests quotes for `100` labels and `101` labels. Crossing the tier threshold triggers a steeper percentage discount across the entire order, making `101` labels cheaper in total dollars than `100` labels.
+- **Why the common approach fails:** Discrete discount tables evaluated in isolation check unit-price drops without enforcing total-order continuity across adjacent quantities ($P_{\text{total}}(q+1) \ge P_{\text{total}}(q)$).
+- **The consequence:** Formulas run with zero Excel errors while generating illogical quotes that erode margin and undermine buyer trust.
+- **How this workbook addresses it:** The Pricing Engine applies boundary-protection logic alongside the Model Validation sheet to check adjacent quantities immediately below, at, and above every tier break.
 
-I engineered this tool as **productized pricing reasoning**—a transparent, auditable Configure-Price-Quote (CPQ) framework that bridges print engineering cost drivers, volume discounting, competitor benchmarking, and mathematical validation rules. It does not replace the commercial judgment of an experienced print estimator; instead, it makes cost assumptions explicit, calculations repeatable, and pricing edge cases visible before a quote ever reaches a client.
+#### 3. The "Blind Competitor Matching" Blind Spot
+- **What happens in practice:** Inside sales prices orders "10% below an online label printer's website quote" without verifying substrate specs, setup floors, or internal press cost.
+- **Why the common approach fails:** A competitor's public price does not reveal their press technology, batch gang-run economics, material stock, or shipping/service terms.
+- **The consequence:** Matching non-comparable online quotes locks in negative margins on custom dies or low-volume specialty runs.
+- **How this workbook addresses it:** The model builds an internal engineering-cost baseline first, applies a configurable competitive positioning factor ($k_c$) subject to minimum-price constraints, and logs comparable competitor specifications (width, height, quantity, date) transparently in the Competitor Benchmark sheet.
 
----
+#### 4. The "Scattered Rate Card" Blind Spot
+- **What happens in practice:** Substrate prices rise or management adjusts a discount tier, and estimators manually edit hard-coded multipliers across old quote files.
+- **Why the common approach fails:** Duplicating cost rates and discount thresholds across multiple tabs guarantees version drift between sales reps and breaks traceability when margin targets miss.
+- **The consequence:** Different estimators quote conflicting prices for the same specification, and pricing policy changes take hours to audit.
+- **How this workbook addresses it:** The Parameter Configuration worksheet serves as a Single Source of Truth (SSOT) consumed dynamically by the Pricing Engine, Quotation Calculator, and Model Validation sheets.
 
-## Manual Print Estimating vs. Parametric Label Pricing Engine
+### Why Understanding Parametric Label Pricing Is Easy — But Applying It Yourself Breaks Down
 
-| Estimating & Quoting Dimension | Traditional Manual Spreadsheets & Ad-Hoc Quotes | Parametric Custom Label Pricing Engine (This Tool) |
+Individually, computing label area or applying a tier discount looks simple. Building and maintaining a dependable CPQ label workbook from scratch breaks down because six operational variables constantly interact:
+
+| Interacting Factor | What Goes Wrong in a DIY Spreadsheet / Manual Process | How This Workbook Handles It |
 | :--- | :--- | :--- |
-| **Dimensional Area & Substrate Costing** | Estimators manually adjust square-inch rates per RFQ, leading to inconsistent pricing on oversized or odd-shaped custom labels. | Applies a unified square-inch cost formula with a configurable **area elasticity coefficient** across all label dimensions. |
-| **Quantity Break & Tier Discounting** | Volume discount percentages are tweaked in isolation, frequently causing **cliff-edge total price reversals** at tier thresholds (e.g., 500 vs. 501 units). | Enforces automated **tier-boundary continuity validation** to guarantee larger label orders never generate lower total revenue. |
-| **Setup Fee Amortization & Unit Pricing** | Sales reps compare flat total prices without isolating fixed prepress/plate setup fees from variable per-thousand impression costs. | Dynamically separates **base setup charges**, minimum order floors, and run rates to display accurate total and per-label unit economics. |
-| **Competitor Price Benchmarking** | Competitor quotes from online printers are matched blindly as isolated targets, risking negative margins on custom sizes. | Combines bottom-up cost parameters with a **configurable competitive positioning factor** and variance tolerance rules. |
-| **Market Intelligence Calibration** | Historical competitor price observations sit in static PDFs or scattered emails, making systematic price calibration impossible. | Structures benchmark datasets (e.g., Wizard Labels, Consolidated Label) by **width, height, quantity, and observed rate** for model tuning. |
-| **Pricing Policy Governance & Auditing** | Updating a substrate MSI rate or setup fee requires editing fragile cell formulas across multiple tabs, introducing silent calculation errors. | Centralizes all cost drivers and discount rules into a **single parameter configuration sheet** backed by automated diagnostic checks. |
+| **Non-Linear Area Elasticity ($\alpha$)** | Hard-coded per-square-inch lookup tables break whenever customers request non-standard widths or heights between listed sizes. | Evaluates any width (`0.5"–24.0"`) and height (`0.5"–12.0"`) continuously using $C_{\text{area}} = r_A \times (W \times H)^{\alpha}$ driven from one parameter cell. |
+| **Fixed Setup vs. Variable Run Amortization** | Mixing fixed setup fees with per-unit or per-1,000 run rates in a single rate cell underprices short runs and overprices 50,000-label runs. | Keeps $C_{\text{setup}}$, $C_{\text{area}}$, and $C_{\text{run}}$ explicit and distinct before computing total and per-unit quotes. |
+| **6-Tier Discount Continuity** | Adjusting a single tier percentage manually creates hidden total-price drops at tier boundaries (`500` vs. `501`, `1,000` vs. `1,001`). | Pairs configurable 6-tier boundaries with boundary-protection logic and automated monotonicity checks in the Model Validation sheet. |
+| **Minimum Order Charge vs. Positioning Factor** | Applying an aggressive competitive positioning factor ($k_c < 1.0$) on tiny quantities pushes modeled quotes below the shop's minimum order charge. | Enforces minimum-price constraints after tier and positioning adjustments so low-quantity quotes stay above the configured commercial floor. |
+| **Competitor Spec Comparability** | Ad-hoc competitor quotes pasted into emails lose their dimensions, quantities, and observation dates, skewing price calibration. | Organizes market observations (e.g., Wizard Labels, Consolidated Label) systematically by width, height, quantity, and observed price inside the Competitor Benchmark sheet. |
+| **Multi-Case Regression Testing** | Changing a substrate rate or elasticity exponent affects thousands of size-quantity combinations that are impossible to spot-check manually. | Runs structured boundary and scenario checks across 36 configured test cases inside the Model Validation sheet. |
+
+### Everyday DIY Estimating Spreadsheets vs. This Workbook
+
+An experienced estimator can quote custom labels in a manual sheet given enough time per RFQ. The practical difference is speed, boundary consistency, and auditability across an inside sales team:
+
+| Real-World Challenge | Common DIY / Manual Estimating Approach | How This Workbook Handles It |
+| :--- | :--- | :--- |
+| **Quoting Custom Dimensions on Live Calls** | Manually tweaking square-inch multipliers per inquiry, causing inconsistent quotes across reps. | Calculates total price, unit price, active tier, and adjacent quantity breaks immediately from standardized width, height, and quantity inputs. |
+| **Preventing Tier-Boundary Anomalies** | Tweaking discount percentages by hand and discovering reversed total prices only when a buyer points them out. | Tests boundary transitions automatically in the Model Validation sheet before revised rate cards go live. |
+| **Separating Cost Logic from Competitive Positioning** | Blending cost estimates and "match competitor" discounts in one ad-hoc markup cell. | Keeps internal engineering cost, quantity-tier discount, competitive positioning factor, and minimum order floor distinct and inspectable. |
+| **Prototyping Web-to-Print CPQ Logic** | Paying for custom e-commerce plugin development before validating pricing curves on edge cases. | Provides a transparent, formula-driven specification across micro-to-large dimensions and 1 to 1,000,000 labels—while leaving verified cost studies, press capacity checks, and final commercial sign-off under your team's control. |
 
 ---
 
-## Who This Tool Is Built For: Roles, Use Cases & Workflows
+## Who Uses It & Supported Scenarios
 
-This parametric pricing calculator and Excel template is built for professionals across the packaging, commercial printing, and B2B e-commerce ecosystems:
+### Intended Users
 
-- **Custom Label Manufacturers & Flexo/Digital Converters:** Standardize your inside sales and estimating workflow. Use the **label printing cost estimator** to generate fast, consistent quotes across custom die sizes and run lengths without waiting on senior engineering review for routine inquiries.
-- **Print Shop Estimators & Inside Sales Teams:** Eliminate manual formula rebuilding during live client calls. Use the **interactive B2B quote calculator** to instantly compare unit prices across 6 quantity breaks and show buyers the exact unit-cost savings of scaling their order volume.
-- **Pricing Managers, Commercial Directors & Print Shop Owners:** Centralize your pricing governance. Adjust prepress setup charges, per-square-inch material costs, volume discount schedules, and competitive positioning factors from a single **CPQ parameter management workbook** while auditing margin impact prior to rollout.
-- **Packaging Procurement Specialists & Brand Buyers:** Reverse-engineer supplier quotes using a transparent **should-cost modeling tool**. Separate fixed setup fees from variable substrate and impression costs to negotiate fairer quantity breaks with commercial label vendors.
-- **Spreadsheet Engineers, CPQ Analysts & Web Developers:** Inspect a clean, documented **parametric pricing specification**. Use the Excel workbook's validation rules, elasticity formulas, and benchmark architecture as a blueprint for building custom e-commerce print-on-demand (Web-to-Print) quoting engines.
+- **Custom Label Manufacturers & Flexo/Digital Converters:** Standardize routine quoting across custom die sizes and run lengths without bottlenecking senior estimating engineers.
+- **Print Shop Estimators & Inside Sales Teams:** Quote live customer RFQs rapidly while showing unit-price savings across six volume breaks to encourage larger orders.
+- **Pricing Managers, Commercial Directors & Print Shop Owners:** Govern prepress setup fees, substrate cost rates, area elasticity, discount schedules, and competitive positioning from one centralized Excel file.
+- **Packaging Procurement Specialists & Brand Buyers:** Run transparent should-cost benchmarks separating fixed setup fees from variable substrate and run costs when negotiating vendor quotes.
+- **CPQ Analysts & Web-to-Print Developers:** Use the documented five-sheet model, elasticity equations, and 36-case validation structure as a pricing specification before implementing a web storefront calculator.
+
+### Supported Scenarios
+
+- **Short-Run Digital vs. High-Volume Flexo Calibration:** Saving separate local workbook copies calibrated with distinct setup fees and per-1,000 impression run rates for digital versus flexographic presses.
+- **Web-to-Print Instant Quote Prototyping:** Stress-testing edge-case dimensions (`0.5" x 0.5"` micro-labels up to `24" x 12"` drum labels) and quantity breaks (`1` to `1,000,000`) prior to coding an online quoting engine.
+- **Competitor Price Calibration:** Benchmarking internal cost curves against comparable recorded quotes from online label printers while maintaining minimum-order protection.
+
+### Scope Boundaries & Limitations
+
+This workbook is an **offline parametric cost-estimating and CPQ decision-support model** in Microsoft Excel. Out of the box, it is **not** intended as:
+- A shop-floor ERP, press production scheduling system, or job-costing accounting ledger.
+- A live competitor web scraper or real-time substrate MSI price feed (all cost assumptions and competitor quotes must be entered, verified, and refreshed by the operator).
+- A substitute for press-specific engineering checks on specialty finishes, custom rotary dies, multi-SKU gang runs, or shipping/fulfillment terms unless explicitly incorporated into your calibrated parameters.
+- **Concurrent Multi-User Editing Caution:** Because the front-end Quotation Calculator uses shared input cells, multiple reps editing the same file simultaneously will overwrite each other's inputs; use individual working copies or a controlled quoting process.
+- **Excel Compatibility & Volume Limits:** Relies on modern Excel dynamic-array and lambda functions (`LET`, `LAMBDA`, `MAP`, `XLOOKUP`, `FILTER`, `VSTACK`, `TAKE`, `DROP`). Requires **Microsoft 365**, **Excel 2024**, or **Excel for the Web** (Excel 2016, Excel 2019, and perpetual Excel 2021 without `LAMBDA`/`MAP`/`VSTACK`/`TAKE`/`DROP` are not supported). Recommended dataset scale is within approximately **100,000 rows** in the pricing engine.
 
 ---
-
-## Industry Use Cases & Long-Tail Pricing Scenarios
-
-Whether you are running a boutique digital label press or architecting an online Web-to-Print storefront, this model adapts to specific commercial quoting scenarios:
-
-### 1. Short-Run Digital vs. High-Volume Flexo Quote Modeling
-Calibrate your **base setup fee** and **per-1,000 impression run rate** to reflect the economic crossover between short-run digital label printing (low setup, higher unit run cost) and long-run flexographic printing (higher plate/prepress setup, steep unit-cost decay at 10,000+ labels).
-
-### 2. B2B Web-to-Print Instant Quote Prototyping
-Before investing thousands of dollars into custom ERP or e-commerce quoting plugins, use the **browser-based calculator and Excel model** as a sandbox. Test how your area elasticity coefficients and discount tiers behave across edge-case dimensions (`0.5" × 0.5"` micro-labels up to `24" × 12"` drum labels).
-
-### 3. Competitive Price Calibration Against Online Label Printers
-Stop guessing how online competitors price their catalog. Log observed market quotes by dimension and quantity, set your **target competitive positioning factor** (e.g., match within $\pm 5\%$ or undercut by $8\%$), and let the validation sheet highlight exactly which label sizes and run lengths align with your cost structure.
-
----
-
-### Scope & Operational Disclaimer
-*This tool is a parametric decision-support model and commercial quoting calculator—not a shop-floor ERP, production scheduling system, or live competitor web scraper. It does not automatically fetch real-time substrate MSI prices, press throughput speeds, die-cutting waste percentages, or net company profitability. Users must populate the configuration tab with their own verified manufacturing cost studies and market observations.*
-
-## About
-
-I build lightweight analytical tools for recurring business decisions that become difficult when too many assumptions, numbers, and exceptions are spread across different places.
-
-The central question is practical: **What information needs to be in one place to make the next decision more consistently?**
-
-The Parametric Competitive Pricing Engine applies that approach to custom label pricing. It brings together order specifications, production cost assumptions, quantity discounts, competitive benchmarks, and pricing validation in one reusable framework. The aim is to make a complex pricing decision easier to inspect and maintain without requiring a full-scale software implementation.
 
 ## Technical Details
 
 <details>
-<summary>For technical reviewers, Excel practitioners, and collaborators</summary>
+<summary><strong>For technical reviewers, Excel practitioners, and CPQ collaborators</strong></summary>
 
-### Workbook Architecture
+### Workbook Architecture (5 Worksheets)
 
-The workbook separates the user-facing quotation workflow from pricing parameters, calculation logic, competitor data, and model validation. This separation makes pricing assumptions easier to review and maintain without requiring routine users to edit formulas.
+The workbook separates front-end quoting from centralized parameters, core calculations, benchmark data, and automated stress testing. *(Note: The worksheet reference table below lists both the implementation tab labels and their English functional names.)*
 
-| Worksheet | Responsibility | Primary Inputs | Main Outputs |
-|---|---|---|---|
+| Worksheet | Primary Responsibility | Primary Inputs | Main Outputs |
+| :--- | :--- | :--- | :--- |
 | `01_报价计算器` — Quotation Calculator | Front-end quotation workflow | Label width, height, and order quantity | Total price, unit price, applicable quantity tier, competitor comparison |
-| `02_参数配置表` — Parameter Configuration | Single source of truth for pricing assumptions | Cost rates, setup cost, area elasticity, tier boundaries, tier discounts, competitor target factor | Shared parameters consumed by the pricing and quotation logic |
-| `03_定价引擎` — Pricing Engine | Core calculation layer | Order specifications and configured parameters | Engineering cost, quantity-adjusted price, calibrated price, final price |
-| `04_竞品对标库` — Competitor Benchmark | Benchmark data management | Reference prices from Wizard Labels and Consolidated Label | Comparative pricing references and model calibration inputs |
-| `05_模型压力测试` — Model Validation | Boundary and consistency checks | Test dimensions, quantities, tier boundaries, and configured assumptions | Validation indicators for price monotonicity, unit-price behavior, and benchmark fit |
+| `02_参数配置表` — Parameter Configuration | Single Source of Truth (SSOT) for pricing assumptions | Setup cost, MOC, area cost rate, area elasticity, run rate, 6 tier boundaries/discounts, competitive positioning factor, currency symbol | Shared named parameters consumed across pricing, quoting, and validation |
+| `03_定价引擎` — Pricing Engine | Core staged calculation engine | Order specifications and centralized parameters | Engineering baseline cost, tier-adjusted price, calibrated price, boundary-protected final price |
+| `04_竞品对标库` — Competitor Benchmark | Reference benchmark dataset | Recorded comparable prices (e.g., Wizard Labels, Consolidated Label) by width, height, and quantity | Market price variance comparisons and calibration references |
+| `05_模型压力测试` — Model Validation | Boundary and consistency verification (36 test cases) | Test dimensions, quantities, tier boundaries, and configured assumptions | Indicators for total-price monotonicity, unit-price behavior, minimum-price floor, and benchmark fit |
 
-#### Calculation and data flow
+### Calculation & Data Flow
 
 ```text
-Parameter Configuration
+Parameter Configuration (SSOT)
           │
           ├───────────────┐
           ▼               ▼
@@ -172,336 +191,171 @@ Quotation Calculator   Pricing Engine ◄── Competitor Benchmark
           └───────────────┘
                           │
                           ▼
-                    Model Validation
+                    Model Validation (36 Test Cases)
                           │
                           ▼
-                 Review before quoting
+                 Review Before Quoting
 ```
 
-The intended flow is one-directional: configured assumptions feed the calculation model, order specifications trigger the calculations, benchmark records provide calibration references, and validation checks help identify potential model issues.
+The pricing calculation executes in five distinct stages:
+1. **Engineering Baseline:** Combines fixed setup cost, area-elastic material cost, and variable run cost.
+2. **Quantity-Tier Adjustment:** Applies the configured discount for the active quantity tier (1 of 6).
+3. **Competitive Calibration:** Applies the target competitive positioning factor ($k_c$).
+4. **Boundary & Floor Protection:** Compares the candidate price against the previous tier's boundary reference and minimum-order-charge constraint.
+5. **Model Validation:** Audits monotonicity, unit-price decay, and benchmark fit prior to releasing quotes.
 
-The configuration sheet acts as the **single source of truth (SSOT)**. Pricing logic should reference shared parameters rather than duplicate cost rates or discount assumptions across multiple formulas. This reduces the risk of inconsistent prices after a strategy change.
+### Browser Trial Architecture vs. Excel Workbook
 
-The benchmark sheet is a maintained reference dataset, not a live connection to competitor websites. Its usefulness depends on the accuracy, recency, and comparability of the recorded quotations.
+The GitHub Pages trial (`https://hyvoid.github.io/custom-label-pricing-calculator/`) implements a simplified browser walkthrough demonstrating how label dimensions, quantity tiers, and unit prices respond interactively. It does not replicate the five-worksheet Excel workbook, editable Parameter Configuration SSOT, maintained Competitor Benchmark library, 36-case Model Validation sheet, or local `.xlsx` archiving.
 
-#### Parameter management
+### Illustrative Example Scenario
 
-The configuration layer centralizes the assumptions that influence the result, including:
+*The following worked example illustrates the quotation flow (not verified live market quotes from Wizard Labels or Consolidated Label):*
 
-- Currency symbol and presentation settings.
-- Setup and minimum-charge assumptions.
-- Area-based cost rate and area elasticity.
-- Production run-rate assumptions.
-- Six quantity tiers, their boundaries, and associated discount rates.
-- The target competitive-positioning factor.
-- Internal checks for tier configuration and quantity behavior.
+| Input | Illustrative Value |
+| :--- | ---: |
+| Label Width ($W$) | `4` inches |
+| Label Height ($H$) | `6` inches |
+| Label Area ($A = W \times H$) | `24` $\text{in}^2$ |
+| Order Quantity ($q$) | `2,500` labels |
+| Target Competitive-Positioning Factor ($k_c$) | `0.90` |
+| Quantity Tiers | 6 configured tiers |
 
-For example, changing the target positioning factor can move the modeled price level relative to the engineering-cost baseline. It should not be treated as proof that the business can sustainably sell at that price: actual production costs, margin requirements, and commercial constraints still need to be reviewed.
-
-### Three Traps That Catch Even Experienced Pricing Teams
-
-#### 1. Treating label area as the entire cost model
-
-Two labels with the same area do not necessarily have the same commercial implications at different order quantities. A quotation may include setup costs, area-sensitive material costs, and production run charges. Applying a simple area-times-quantity formula can obscure how fixed and variable costs behave.
-
-**Design response:** Separate setup cost, area-related cost, and run-related cost before applying quantity-tier adjustments. The parameters remain editable so the model can be calibrated to the business's actual production economics.
-
-#### 2. Confusing a lower unit price with a valid quantity discount
-
-A larger order normally spreads fixed costs over more units and may justify a lower unit price. But a discrete discount table can introduce unintended behavior at a tier boundary. For example, the calculated total for 101 labels could fall below the total for 100 labels if the new tier discount is too aggressive.
-
-**Design response:** Check both total-price and unit-price behavior around tier boundaries. The model includes a boundary-protection mechanism intended to prevent total-price reversals when moving into a higher quantity tier. The workbook's validation checks should be reviewed after changing tier limits or discounts.
-
-#### 3. Treating competitor prices as a substitute for cost-based pricing
-
-A competitor quotation is useful market evidence, but it does not reveal the competitor's production cost, margin, service scope, material specification, or commercial terms. Matching a reference price without understanding these differences can produce an attractive-looking quotation that is economically unsustainable.
-
-**Design response:** Establish an internal engineering-price curve first, then use a configurable competitive-positioning factor to adjust the modeled result. Compare only quotations with sufficiently comparable specifications, quantities, and terms. Benchmark data should be refreshed and checked before being used for commercial decisions.
-
-### Example Scenario
-
-Consider a customer requesting custom printed labels with the following specifications:
-
-| Input | Example Value |
-|---|---:|
-| Label width | 4 inches |
-| Label height | 6 inches |
-| Order quantity | 2,500 labels |
-| Target competitive-positioning factor | 0.90 |
-| Quantity tiers | Six configured tiers |
-
-The dimensions and quantity determine the physical workload and applicable quantity tier. The pricing engine then combines the configured setup cost, area-related cost, run-rate assumption, tier discount, and competitive-positioning factor.
-
-The quotation workflow is designed to present the resulting total price and unit price alongside the applicable tier and available competitor reference. The sales user can then assess whether the proposed price is consistent with the intended positioning and whether a larger quantity offers a meaningful unit-price advantage.
-
-A useful follow-up is to compare the requested quantity with the next configured tier. This helps the salesperson discuss the trade-off between a higher order commitment and a lower unit price, rather than offering an arbitrary discount.
-
-The example describes the calculation workflow, not a verified market quotation. Actual prices depend on the workbook's configured assumptions and the quality of the benchmark records. The illustrative values in this README should not be interpreted as current prices from Wizard Labels or Consolidated Label.
-
-### Implementation Notes
-
-#### Formula architecture
-
-The model is organized into distinct calculation stages:
-
-1. **Engineering baseline:** Calculate the order's modeled price from setup cost, area-sensitive cost, and run-related cost.
-2. **Quantity-tier adjustment:** Apply the discount associated with the configured quantity range.
-3. **Competitive calibration:** Apply the target positioning factor to the calculated price.
-4. **Boundary protection:** Compare the candidate price with the applicable previous-tier boundary reference and the configured minimum-price constraint.
-5. **Validation:** Review quantity behavior and model checks before relying on the output for quotations.
-
-This staged architecture makes it easier to trace why a price changes when an assumption is updated. It also provides a clearer migration path if the calculation logic is later implemented in a web application or another programming environment.
-
-#### Excel compatibility
-
-The workbook is designed for Microsoft 365 or Excel 2021 and later, including supported browser-based Excel environments. It relies on modern formula functions such as `LET`, `LAMBDA`, `MAP`, `XLOOKUP`, `FILTER`, `VSTACK`, `TAKE`, and `DROP`.
-
-Older Excel versions that do not support these functions may return formula errors or fail to calculate the workbook correctly. The implementation is designed around native Excel formulas and does not require VBA macros.
-
-#### Operational boundaries
-
-- **Benchmark maintenance:** Competitor prices must be entered and maintained by the operator; the model does not establish a live competitor-price feed.
-- **Parameter ownership:** Assign responsibility for approving cost rates, tier thresholds, discounts, and competitive-positioning changes.
-- **Concurrent use:** The front-end calculator uses shared input cells. Multiple users editing the same calculator simultaneously may overwrite one another's inputs; use a controlled quoting workflow for shared files.
-- **Model scale:** The source design recommends keeping the pricing-engine dataset within approximately 100,000 rows and archiving or processing larger datasets in batches. Actual responsiveness depends on workbook design, hardware, and formula complexity.
-- **Production validation:** Before operational use, test the model with representative orders, confirmed cost assumptions, current comparable benchmark records, and the business's own margin and minimum-price requirements.
-
-The workbook's formulas can serve as a specification for a future Python, Node.js, or PHP pricing service, but any migration should independently verify formula equivalence, input validation, boundary behavior, and outputs before deployment.
-
-</details>
+The Pricing Engine maps the dimensions and quantity to the active volume tier, combines configured setup, area-elastic, and run-rate costs, applies the tier discount and `0.90` positioning factor, and checks boundary and minimum-charge constraints. The Quotation Calculator displays total price, per-label unit price, active tier, adjacent quantity-break unit prices (supporting upsell discussions to the next tier), and variance against comparable benchmark records.
 
 ### Formula Reference
 
-The formulas below describe the model's calculation stages. Exact cell references and formula implementations should be checked against the workbook version being distributed.
+The mathematical expressions below describe each calculation stage. Confirm exact cell references and rate bases (per-unit, per-area, per-1,000, or fixed) inside the delivered workbook before commercial use.
 
-<details>
-<summary>1. Area-Based Cost and Dimension Sensitivity</summary>
+#### 1. Area-Based Cost & Dimensional Sensitivity
 
-The label area is calculated from width and height:
+$$
+A = W \times H, \qquad C_{\text{area}} = r_A \times A^{\alpha}
+$$
 
-\[
-A = W \times H
-\]
+- $A$: Label area in square inches ($\text{in}^2$), where $W$ is width (`0.5`–`24.0` in) and $H$ is height (`0.5`–`12.0` in).
+- $r_A$: Configured area-cost coefficient.
+- $\alpha$: Area elasticity parameter ($\alpha = 1$ represents linear area scaling; values $\ne 1$ capture non-linear size sensitivity).
 
-Where:
+#### 2. Engineering Cost Baseline
 
-- \(A\) = label area in square inches.
-- \(W\) = label width in inches.
-- \(H\) = label height in inches.
+$$
+C_{\text{base}} = C_{\text{setup}} + C_{\text{area}} + C_{\text{run}}
+$$
 
-The model uses an area-based power relationship to represent dimension sensitivity. In general form:
+- $C_{\text{setup}}$: Fixed prepress/plate setup cost.
+- $C_{\text{area}}$: Dimension-sensitive material/substrate component.
+- $C_{\text{run}}$: Production run-related cost under the workbook's configured rate convention.
 
-\[
-C_{\text{area}} = r_A \times A^\alpha
-\]
+#### 3. Quantity-Tier Discounting
 
-Where:
+$$
+P_{\text{tier}} = P_{\text{base}} \times (1 - d_q)
+$$
 
-- \(r_A\) = configured area-cost coefficient.
-- \(\alpha\) = area elasticity parameter.
-- \(C_{\text{area}}\) = modeled area-related cost.
+- $P_{\text{base}}$: Applicable pre-tier price basis.
+- $d_q$: Configured discount rate for the active tier among six ordered quantity tiers.
 
-When \(\alpha=1\), the area component scales proportionally with area. A different value changes the modeled sensitivity to size. The parameter should be calibrated using the business's actual cost behavior rather than chosen solely to match a competitor's price.
+#### 4. Competitive Positioning Calibration
 
-</details>
+$$
+P_{\text{positioned}} = P_{\text{tier}} \times k_c
+$$
 
-<details>
-<summary>2. Production Cost and Setup Cost</summary>
+- $k_c$: Target competitive positioning factor (e.g., $k_c = 0.90$ represents a $10\%$ reduction relative to $P_{\text{tier}}$; should never override cost-recovery or minimum-price requirements).
 
-The engineering baseline combines the model's fixed and variable cost components:
+#### 5. Tier-Boundary Protection & Unit Price
 
-\[
-C_{\text{base}} =
-C_{\text{setup}} +
-C_{\text{area}} +
-C_{\text{run}}
-\]
+$$
+P_{\text{total}}(q + 1) \ge P_{\text{total}}(q), \qquad P_{\text{unit}} = \frac{P_{\text{total}}}{q}
+$$
 
-Where:
+- Boundary protection checks candidate prices against prior-tier boundary references and minimum-order-charge floors so higher quantities do not trigger unintended total-price reversals.
 
-- \(C_{\text{setup}}\) represents configured setup-related cost.
-- \(C_{\text{area}}\) represents the dimension-sensitive component.
-- \(C_{\text{run}}\) represents production run-related cost under the workbook's configured assumptions.
+### Validation Rules & 36 Stress-Test Cases
 
-The exact definition of the run-related component depends on the workbook's rate and quantity conventions. Before using the model for commercial pricing, confirm whether each input represents a per-unit, per-area, per-run, or fixed charge. Mixing these bases can materially distort the result.
+| Validation Area | What Is Checked | Expected Behavior | Action If Failed |
+| :--- | :--- | :--- | :--- |
+| **Dimension Limits** | Width (`0.5"–24.0"`) and height (`0.5"–12.0"`) | Accepted values stay within supported bounds | Correct input or review supported press range |
+| **Quantity Limits** | Order quantity (`1` to `1,000,000`) | Maps cleanly to an active tier | Correct quantity or adjust tier boundaries |
+| **Tier Configuration** | 6 tiers with valid, strictly ordered boundaries | Every valid quantity maps to exactly one tier | Fix missing, overlapping, or unordered limits |
+| **Tier Discount Rates** | Numeric, commercially approved discount rates | Follows approved pricing policy | Review discount curve and re-run stress tests |
+| **Total-Price Monotonicity** | Adjacent quantities across all tier boundaries | $P_{\text{total}}(q+1) \ge P_{\text{total}}(q)$ holds cleanly | Inspect tier discounts and boundary-protection logic |
+| **Unit-Price Behavior** | Unit price progression across volume tiers | Consistent with setup absorption and volume strategy | Review setup allocation and tier discounts |
+| **Cost Basis Integrity** | Setup, area, and run-rate unit conventions | Consistent units across all cost inputs | Correct mismatched per-unit / per-1k / fixed definitions |
+| **Competitor Comparability** | Dimensions, quantities, specs, and observation dates | Benchmarks match comparable offers | Refresh or exclude non-comparable market records |
+| **Minimum-Price Constraints** | Low quantities and aggressive positioning factors | Final quote stays at or above minimum floor | Review MOC floor and positioning bounds |
+| **Formula & Stress-Test Pass** | All 36 configured scenarios after parameter edits | Dependent cells recalculate cleanly with no errors | Resolve formula errors or failed test cases prior to quoting |
 
-</details>
+### Pre-Use Calibration Checklist
 
-<details>
-<summary>3. Quantity-Tier Pricing</summary>
+Before quoting live customer orders with a newly calibrated workbook:
+1. Open the file in **Microsoft 365**, **Excel 2024**, or **Excel for the Web** and confirm all dynamic-array and lambda formulas evaluate cleanly.
+2. Test minimum (`0.5" x 0.5"`, `1` label) and maximum (`24" x 12"`, `1,000,000` labels) boundaries.
+3. Test quantities immediately below, at, and above every one of the six tier boundaries.
+4. Change a representative cost parameter in Parameter Configuration and confirm all dependent outputs refresh automatically.
+5. Verify Competitor Benchmark records against current, spec-matched market quotes.
+6. Inspect all 36 stress-test cases in Model Validation and confirm pass results.
 
-The model uses six configurable quantity tiers. Each tier has a quantity boundary and an associated discount assumption.
+### Software Compatibility & Migration Notes
 
-A simplified representation of the tier adjustment is:
-
-\[
-P_{\text{tier}} = P_{\text{base}} \times (1-d_q)
-\]
-
-Where:
-
-- \(P_{\text{base}}\) is the applicable pre-tier price.
-- \(d_q\) is the configured discount rate for the selected quantity tier.
-- \(P_{\text{tier}}\) is the price after the tier adjustment.
-
-This expression illustrates the discount mechanism; it is not a substitute for the workbook's full formula implementation. The exact price basis to which the discount is applied must remain consistent with the actual workbook.
-
-Quantity-tier boundaries and discount rates should be reviewed together. A discount schedule that appears reasonable when inspecting individual rates can still create an undesirable total-price discontinuity at a boundary.
-
-</details>
-
-<details>
-<summary>4. Competitive Positioning Factor</summary>
-
-The model includes a configurable competitive-positioning factor to adjust the modeled price relative to its internal baseline.
-
-A simplified representation is:
-
-\[
-P_{\text{positioned}} =
-P_{\text{tier}} \times k_c
-\]
-
-Where:
-
-- \(P_{\text{tier}}\) is the tier-adjusted price.
-- \(k_c\) is the configured competitive-positioning factor.
-- \(P_{\text{positioned}}\) is the price after competitive calibration.
-
-For example, a factor of \(0.90\) represents a 10% reduction relative to the price to which the factor is applied. This does not guarantee a 10% advantage over a competitor: that conclusion depends on comparable benchmark data and the model's actual price basis.
-
-Competitive calibration should not override minimum-price, margin, or cost-recovery requirements.
+- **Required Excel Version:** Uses native modern Excel functions including `LET`, `LAMBDA`, `MAP`, `XLOOKUP`, `FILTER`, `VSTACK`, `TAKE`, and `DROP`. Requires **Microsoft 365**, **Excel 2024**, or **Excel for the Web**. Legacy versions (Excel 2016, Excel 2019, and perpetual Excel 2021 without `LAMBDA`/`MAP`/`VSTACK`/`TAKE`/`DROP`) are not compatible.
+- **VBA / Macros:** None required (`.xlsx` format).
+- **Web-to-Print Migration:** The staged formula logic can serve as a documented specification for future Python, Node.js, or PHP quoting services; independently verify formula equivalence and boundary behavior before deploying to production.
 
 </details>
 
-<details>
-<summary>5. Quantity-Boundary Protection</summary>
+---
 
-The model includes a boundary-protection mechanism intended to prevent a higher order quantity from producing an unexpectedly lower total price at a tier transition.
+## Questions, Feedback & Ongoing Product Updates
 
-At a high level, the model evaluates the candidate price against relevant boundary constraints before presenting the result. The desired behavior is that a quantity increase should not create an unintended reversal in total order price.
+This product is maintained and improved through practical use and user feedback. If you use the tool, you can ask questions, suggest improvements, report issues, or follow product updates through the links below:
 
-The precise protection formula and its interaction with minimum-price constraints must be verified against the workbook's actual formulas. A general monotonicity check can be expressed as:
+- **Questions & workflow fit:** [Ask a question](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/questions)
+- **Ideas & improvements:** [Suggest an improvement](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/ideas)
+- **Report a bug or issue:** Use the **Report a bug** issue form under this repository's **Issues** tab *(include the workbook version, your Excel version, affected worksheet or workflow step, expected vs. actual result, and reproducible steps)*
+- **Product updates & changelog:** [Follow product updates](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/product-updates)
 
-\[
-P_{\text{total}}(q+1) \geq P_{\text{total}}(q)
-\]
+*Privacy & data handling reminder: Share synthetic or adequately de-identified examples only. Do not publish raw workbooks, customer artwork, live client quotations, proprietary substrate or press costs, supplier agreements, competitor-confidential quotes, credentials, or screenshots containing sensitive commercial data in public GitHub issues or discussions. Use fictional dimensions, rates, and quantities. For browser-based tools, do not infer data storage, transmission, or retention behavior from the user interface alone—use synthetic data whenever uncertain.*
 
-Where \(q\) is order quantity. This is a validation objective, not a guarantee that every conceivable parameter configuration will satisfy it automatically.
+---
 
-</details>
+## About Theseus Workshop
 
-<details>
-<summary>6. Unit Price and Competitor Comparison</summary>
+**Practical industry frameworks, simplified into everyday Excel tools.**
 
-Unit price is calculated as:
+Theseus Workshop turns established business and operational logic into practical, lightweight decision tools. Our focus is to make useful analysis accessible through familiar spreadsheets, with clear workflows and without unnecessary software complexity.
 
-\[
-P_{\text{unit}} = \frac{P_{\text{total}}}{q}
-\]
+- **Get this tool:** [Custom Printed Label Pricing Calculator Excel Workbook](https://theseusworkshop.com/l/whpeug?utm_source=github&utm_medium=GitHub%20README)
+- **Browse all toolkits:** [Theseus Workshop](https://theseusworkshop.com)
 
-Where \(P_{\text{total}}\) is the order total and \(q\) is the order quantity.
+### Companion Tools
 
-A declining unit price as quantity increases is often consistent with setup-cost absorption and quantity discounts, but it should be validated rather than assumed. Competitor comparisons also require equivalent specifications, quantities, materials, print requirements, and commercial terms.
+If your label estimating workflow connects to broader wholesale pricing, pricing governance, manufacturing unit costs, or retail landed-cost audits, these adjacent tools cover related commercial decisions:
 
-The benchmark records for Wizard Labels and Consolidated Label are reference inputs maintained in the workbook. They should not be interpreted as current live prices unless independently verified.
+- **[b2b-pricing-landed-cost-excel-model](https://github.com/HyVoid/b2b-pricing-landed-cost-excel-model)** — Calculates SKU-level landed costs, cost-to-serve, and pocket-margin price waterfalls to evaluate cross-border wholesale profitability.
+- **[Revenue-Management-Decision-Engine](https://github.com/HyVoid/Revenue-Management-Decision-Engine)** — Governs pricing adjustments through configurable analytical guardrails that prevent unnecessary margin volatility.
+- **[food-manufacturing-cost-calculator-excel](https://github.com/HyVoid/food-manufacturing-cost-calculator-excel)** — Allocates factory labor, utilities, overhead, and raw material costs to each SKU for unit-level manufacturing economics.
+- **[landed-cost-calculator-retail-deduction-excel](https://github.com/HyVoid/landed-cost-calculator-retail-deduction-excel)** — Reconciles PO-estimated landed costs against actual freight, duties, FX, and retailer deductions to expose true SKU net margin.
 
-</details>
-
-### Validation Rules
-
-The workbook includes a model stress-testing sheet intended to check representative scenarios and pricing behavior. The source design describes 36 test cases. Actual test results should be confirmed in the released workbook rather than inferred from the existence of the test sheet.
-
-| Validation Area | What to Check | Expected Behavior | Action if Validation Fails |
-|---|---|---|---|
-| Dimension limits | Width and height within the supported input ranges | Accepted values remain within configured bounds | Correct the input or review the supported range |
-| Quantity limits | Quantity from 1 to 1,000,000 | Valid quantities map to the intended calculation path | Correct the quantity or review input validation |
-| Tier configuration | Six tiers have valid, ordered boundaries | Every supported quantity maps to the intended tier | Resolve missing, overlapping, or inconsistent boundaries |
-| Tier discount rates | Discount values are numeric and commercially approved | Rates follow the intended pricing policy | Review the assumptions and re-run the stress tests |
-| Total-price monotonicity | Compare adjacent quantities, especially at tier boundaries | No unintended total-price reversal | Inspect discount rates and boundary-protection logic |
-| Unit-price behavior | Compare unit prices across quantity levels | Changes are consistent with the intended quantity strategy | Review tier discounts, setup-cost treatment, and formula references |
-| Cost integrity | Check setup, area, and run-related cost assumptions | Cost components use consistent units and bases | Correct parameter definitions and source data |
-| Competitor comparability | Review dimensions, quantities, specifications, and quotation dates | Comparisons use sufficiently equivalent offers | Update or exclude non-comparable benchmark records |
-| Minimum-price constraints | Test low quantities and aggressive competitive factors | Prices remain within the configured commercial constraints | Review the minimum-price logic and positioning assumptions |
-| Formula integrity | Check formula outputs after parameter changes | Calculations remain valid and linked to the configuration source | Inspect formula errors, references, and Excel compatibility |
-| Stress-test results | Review all configured test scenarios | Results meet the model's documented acceptance criteria | Investigate failures before operational release |
-
-#### Recommended release checks
-
-Before distributing the workbook:
-
-1. Open it in a supported version of Excel and confirm that all modern formula functions calculate correctly.
-2. Test minimum and maximum dimensions and quantities.
-3. Test quantities immediately below, at, and above each tier boundary.
-4. Change a representative cost parameter and confirm that dependent outputs respond as expected.
-5. Verify competitor reference records against current, comparable quotations.
-6. Review all 36 configured stress-test cases and record the actual results.
-7. Confirm that the workbook's input guidance, formula protection, and output labels match the released implementation.
-
-</details>
-
-## The Business Logic & Methodology
-
-Custom-label pricing is a balancing problem between production economics, order size, and market positioning. A price that reflects only the label's physical area can miss the cost of setup and production. A price that relies only on a competitor's quotation can overlook differences in specifications, service scope, and the seller's own cost structure.
-
-This toolkit separates those decisions into a repeatable sequence. First, label dimensions and order quantity establish the specifications being priced. Next, configurable production assumptions create an internal cost-based reference. Quantity tiers then express the intended economics of larger orders. Finally, competitor benchmarks provide market context for evaluating whether the proposed price is positioned appropriately.
-
-The separation matters because these inputs change for different reasons. Production costs may change when material or operating assumptions change. Quantity discounts reflect a commercial policy. Competitive positioning responds to market evidence. Keeping them distinct makes it easier to identify which decision caused a price change and whether that change remains commercially acceptable.
-
-The model also treats pricing consistency as part of the decision process. A discount schedule should not produce an unintended total-price reversal simply because an order crosses a tier boundary. Boundary testing helps reveal these issues before they appear in customer quotations.
-
-The result is not an automatic guarantee of the best price. It is a structured way to make pricing assumptions visible, compare scenarios consistently, and identify cases that need review. The quality of its decisions depends on the quality of the cost assumptions, benchmark data, and validation performed by the business.
-
-## Other Tools in This Series
-
-* **[rolling-cashflow-forecast](https://github.com/HyVoid/rolling-cashflow-forecast)** — Why is cash always tight? — Forecast future liquidity under changing operational and financial assumptions.
-* **[Multi-Currency-Trade-Financial-Analyzer](https://github.com/HyVoid/Multi-Currency-Trade-Financial-Analyzer)** — Which trade flows are actually profitable after currency effects? — Measure multi-currency trade profitability across cross-border operations.
-* **[RTL_Loan_Sizer_Pricer](https://github.com/HyVoid/RTL_Loan_Sizer_Pricer)** — What financing structure is supportable under different borrower and collateral scenarios? — Compare lending scenarios using risk-adjusted financing assumptions.
-* **[Personal-Business-Dual-Track-Budget-Manager](https://github.com/HyVoid/Personal-Business-Dual-Track-Budget-Manager)** — Where is personal and business cash being mixed or misallocated? — Separate personal and business cash flows into independently tracked budget tracks.
-* **[Multifamily-Value-Add-Acquisition-Model](https://github.com/HyVoid/Multifamily-Value-Add-Acquisition-Model)** — Does this real estate acquisition still create equity value after renovation and operating assumptions? — Evaluate multifamily acquisition returns under renovation financing and operating scenarios.
-* **[Real-Estate-Valuation-all-in-one-calculator](https://github.com/HyVoid/Real-Estate-Valuation-all-in-one-calculator)** — What is a property worth under different valuation methods? — Calculate property value across multiple valuation methods with tax and capital expenditure modeling.
-* **[multi-entity-expense-allocation](https://github.com/HyVoid/multi-entity-expense-allocation)** — Are shared costs being allocated fairly across entities or are some assets overburdened while others escape their true cost exposure? — Distribute supplier invoices across multiple legal entities and operating assets using configurable allocation methodologies.
-* **[investment-pool-nav-excel-template](https://github.com/HyVoid/investment-pool-nav-excel-template)** — What is each participant actually owed based on their entry timing and current pool value? — Track investment pool ownership continuously using NAV-based unit accounting.
-* **[shopify-cash-flow-forecast-excel-toolkit](https://github.com/HyVoid/shopify-cash-flow-forecast-excel-toolkit)** — Which operational commitments will create a cash problem in the next twelve weeks? — Connect Shopify sales bank transactions advertising spend and inventory purchasing into a unified cash flow decision framework.
-* **[Revenue-Management-Decision-Engine](https://github.com/HyVoid/Revenue-Management-Decision-Engine)** — Has enough meaningful information changed to justify a pricing adjustment? — Govern pricing recommendations through configurable guard rails that prevent unnecessary revenue volatility.
-* **[amazon-wbr-sqp-analytics-template](https://github.com/HyVoid/amazon-wbr-sqp-analytics-template)** — What actually changed in the business this period and which products or keywords drove the change? — Transform Amazon Seller Central SQP and Sellerboard exports into standardized executive business reviews.
-* **[food-manufacturing-cost-calculator-excel](https://github.com/HyVoid/food-manufacturing-cost-calculator-excel)** — Which products are actually profitable after all manufacturing costs are allocated and which are destroying margin? — Allocate factory labor utilities overhead and material costs to every SKU for true unit manufacturing economics.
-* **[ecommerce-profit-calculator-excel](https://github.com/HyVoid/ecommerce-profit-calculator-excel)** — Which orders are actually profitable after all hidden costs and where is money leaking across channels and currencies? — Reconstruct true order-level profitability by reconciling sales payouts shipping costs payment fees and marketplace commissions across multi-channel e-commerce operations.
-* **[construction-job-costing-excel-template](https://github.com/HyVoid/construction-job-costing-excel-template)** — Which contractor projects and customers are actually profitable after all job costs? — Connect lead estimation, job execution, and actual cost tracking into a unified contractor profitability framework.
-* **[Flora-Pastry-Coffee-Shop-Operating-Control-System](https://github.com/HyVoid/Flora-Pastry-Coffee-Shop-Operating-Control-System)** — Is the shop genuinely profitable after all ingredient, labor, and operating costs? — Connect recipe costing, sales, inventory consumption, and operating expenses into a unified profitability and cash flow framework.
-* **[freight-forwarder-job-costing-excel](https://github.com/HyVoid/freight-forwarder-job-costing-excel)** — Which freight bookings are actually profitable after all costs, fees, and currency conversion? — Measure booking-level freight profitability by reconciling revenue, COGS, bank fees, and container costs across mixed-currency transactions.
-* **[cross-entity-logistics-console](https://github.com/HyVoid/cross-entity-logistics-console)** — Which containers and customers are actually profitable across customs and fleet operations? — Consolidate customs clearance and fleet execution data into a single container-level profitability view.
-* **[family-loan-tracker-excel](https://github.com/HyVoid/family-loan-tracker-excel)** — What is actually owed today after years of transfers and accrued interest? — Reconcile long-term fund transfers and interest accruals into a current outstanding balance.
-* **[3-statement-financial-model-excel](https://github.com/HyVoid/3-statement-financial-model-excel)** — What will our financial statements look like under different operating and financing scenarios? — Forecast integrated financial statements by linking revenue, expenses, working capital, and debt into a unified model.
-* **[assisted-living-cost-allocation-excel](https://github.com/HyVoid/assisted-living-cost-allocation-excel)** — How much of each building's reported margin is actually generated by that building versus by the way corporate costs were allocated? — Allocate shared expenses across operating units while preserving source transactions and reconciling unit-level results to company totals.
-* **[real-estate-development-feasibility-excel](https://github.com/HyVoid/real-estate-development-feasibility-excel)** — At what maximum land acquisition price does this development project become a bankable investment? — Evaluate residential development opportunities by screening land comparables, estimating construction costs, and calculating profit-on-cost thresholds.
-* **[uk-residential-costing-software](https://github.com/HyVoid/uk-residential-costing-software)** — Will this construction project actually hit its target margin once site logistics, waste factors, and trade rate changes are accounted for? — Separate physical building quantities from volatile trade rates and site preliminaries to cascade commercial markups across tender budgets and client quotations.
-* **[b2b-pricing-landed-cost-excel-model](https://github.com/HyVoid/b2b-pricing-landed-cost-excel-model)** — Which wholesale prices and customer segments actually preserve margin once freight, duties, payment terms, and FX are fully costed? — Calculate SKU-level landed costs, cost-to-serve, and pocket-margin price waterfalls to simulate cross-border wholesale profitability.
-* **[landed-cost-calculator-retail-deduction-excel](https://github.com/HyVoid/landed-cost-calculator-retail-deduction-excel)** — What is the true net margin on each SKU once actual landed costs and retailer deductions are accounted for? — Reconcile PO-estimated landed costs against actual freight, duty, FX, and drayage charges while auditing retailer remittance deductions to expose SKU-level net margin.
-* **[saas-finance-mrr-burn-rate-excel](https://github.com/HyVoid/saas-finance-mrr-burn-rate-excel)** — Can we make this week's hiring, marketing, and vendor commitments without running out of cash before the books close? — Track weekly cash burn pacing, MRR/ARR waterfall variance, retention metrics, and payroll costs against budget before month-end close.
-* **[startup-financial-model-excel](https://github.com/HyVoid/startup-financial-model-excel)** — Will our growth plan run out of cash before cohort monetization catches up? — Forecast multi-year cash burn, runway, unit economics, and fundraising dilution from bottom-up cohort and headcount assumptions.
-* **[shopify-pnl-reconciliation-excel](https://github.com/HyVoid/shopify-pnl-reconciliation-excel)** — Is each Shopify storefront actually profitable once true SKU-level costs, shared expenses, and bank charges are reconciled? — Reconcile multi-store Shopify sales exports against SKU-level COGS, allocated multi-currency OPEX, and bank statements to produce a trustworthy monthly P&L.
-* **[travel-agency-accounting-excel-template](https://github.com/HyVoid/travel-agency-accounting-excel-template)** — Which tour bookings actually generate net profit and positive cash flow after supplier costs and B2B collections? — Calculate per-booking tour job costs, gross margins, AR/AP settlement, and operating cash flow across multiple currencies.
-
-## Questions, Feedback & Product Updates
-
-This repository is part of the Theseus Workshop collection of lightweight, reusable business decision-support tools. Feedback is welcome, including questions about how to use the workbook, workflow gaps, reproducible calculation problems, and ideas for improving the tool.
-
-- **Questions and usage help:** [Open a discussion](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/questions)
-- **Ideas and workflow suggestions:** [Share an idea](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/ideas)
-- **Product updates:** [Follow product updates](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/product-updates)
-- **Technical bugs:** Use the **Report a bug** issue form in this repository. Please include the workbook / tool version, the relevant workflow area, expected vs. actual result, and reproducible steps.
-
-
-Do not submit customer artwork, live quotations, proprietary substrate prices, supplier agreements, or competitor-confidential information. Use fictional dimensions, rates, and quantities.
-
-## Privacy & Data Handling Notice
-
-Please use synthetic or adequately de-identified examples when reporting an issue. Do not publish raw workbooks, customer / supplier / employee / tenant / property / investor / production / payroll / transaction records, confidential commercial data, credentials, or screenshots containing sensitive information in public GitHub issues or discussions.
-
-For browser-based tools, do not infer data storage, transmission, or retention behavior from the user interface alone. Review the current implementation and applicable data-handling notes before testing with real business data. When uncertain, use synthetic data only.
+---
 
 ## License
 
-This project is licensed under the Apache License 2.0. See the `LICENSE` file for the full license text.
+The files in this repository are licensed under the **Apache License 2.0**.
 
+See the [LICENSE](./LICENSE) file for the complete license terms. You are free to use, modify, and distribute repository materials covered by this license in accordance with its terms. If packaged Excel deliverables downloaded via external store listings specify additional or separate terms, refer to the license documentation included with that package.
+
+---
+
+## Stay Connected with Theseus Workshop
+
+This workbook is part of a wider collection of practical tools for recurring business decisions. **Theseus Workshop** turns established business and industry logic into straightforward Excel tools that everyday operators can use—without unnecessary software complexity.
+
+If you would like to hear about new tools, practical workflow ideas, and updates from our work, you are welcome to follow along *(completely optional)*:
+
+1. **Browse all toolkits:** [Theseus Workshop](https://theseusworkshop.com)
+2. **Read the Journal:** [learn the magic here](https://blog.theseusworkshop.com/)
+3. **subscribe to our latest updates:** [let's see what's cool next](https://theseusworkshop.com/subscribe)
+
+Thank you again for being part of **Theseus Workshop**. We hope this workbook makes your quoting and pricing planning clearer, smoother, and more rewarding.
