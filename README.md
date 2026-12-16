@@ -335,7 +335,7 @@ If your label estimating workflow connects to broader wholesale pricing, pricing
 
 - **[B2B-Distribution-Pricing](https://github.com/HyVoid/B2B-Distribution-Pricing)** — Calculates SKU-level landed costs, cost-to-serve, and pocket-margin price waterfalls to evaluate cross-border wholesale profitability.
 - **[Revenue-Management-Decision-Engine](https://github.com/HyVoid/Revenue-Management-Decision-Engine)** — Governs pricing adjustments through configurable analytical guardrails that prevent unnecessary margin volatility.
-- **[food-manufacturing-cost-calculator-excel](https://github.com/HyVoid/food-manufacturing-cost-calculator-excel)** — Allocates factory labor, utilities, overhead, and raw material costs to each SKU for unit-level manufacturing economics.
+- **[food-manufacturing-cost-calculator](https://github.com/HyVoid/food-manufacturing-cost-calculator)** — Allocates factory labor, utilities, overhead, and raw material costs to each SKU for unit-level manufacturing economics.
 - **[landed-cost-calculator-retail-deduction-excel](https://github.com/HyVoid/landed-cost-calculator-retail-deduction-excel)** — Reconciles PO-estimated landed costs against actual freight, duties, FX, and retailer deductions to expose true SKU net margin.
 
 ---
